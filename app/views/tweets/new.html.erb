@@ -1,0 +1,51 @@
+<h1 class="fade-in-left">BookInformation</h1>
+<h3 class="fade-in-left">新規投稿</h3>
+<%= form_with model: @tweet, local: true do |f| %>
+  <div class="field  fade-in">
+    <%= f.label :image, "画像を選択してください" %>
+    <%= f.file_field :image %>
+  </div>
+  <div class="field fade-in">
+    <%= f.label :title, "本のタイトル" %>
+    <%= f.text_field :title, size: 30 %>
+  </div>
+  <div class="field fade-in">
+    <%= f.label :author, "著者" %>
+    <%= f.text_field :author, size: 30 %>
+  </div>
+  <div class="field fade-in">
+    <%= f.label :price, "本の値段" %>
+    <%= f.number_field :price, size: 10 %>
+  </div>
+  <div class="field fade-in">
+    <%= f.label :date, "発売日" %>
+    <%= f.date_select :date %>
+  </div>
+  <div class="field fade-in">
+    <%= f.label :story, "あらすじ" %>
+    <%= f.text_area :story, rows: 2, cols: 30 %>
+  </div>
+  
+  <div class='form-group fade-in'>
+    <%= f.label :tag_ids, "既存のタグ" %>
+    <div id="existing-tags-list">
+      <% Tag.all.each do |tag| %>
+        <div class='form-check'>
+          <%= check_box_tag "tweet[tag_ids][]", tag.id, @tweet.tags.include?(tag), class: 'form-check-input' %>
+          <%= label_tag "tweet[tag_ids][]_#{tag.id}", tag.name, class: 'form-check-label' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="field fade-in">
+    <%= f.label :new_tag_name, "新しいタグを追加" %>
+    <%= f.text_field :new_tag_name, id: 'new-tag-input' %>
+    <button type="button" id="create-tag-btn">タグ作成</button>
+  </div>
+
+  
+  <%= f.submit "Tweetする" %>
+<% end %>
+
+<%= link_to "Tweet一覧に戻る", tweets_path, class: "back" %>

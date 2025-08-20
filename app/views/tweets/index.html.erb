@@ -1,0 +1,102 @@
+<div class="bookshelf-container fade-in">
+  <%= image_tag "Gemini_Generated_Image_bp4w6kbp4w6kbp4w.png" %>
+  <div class="fade-in-center-horizontal overlay-text">
+    <h1 class="fade-in-center-horizontal">BookInformation</h1>
+  </div>
+</div>
+<h3 class="fade-in-left">本の検索</h3>
+<div class="user-actions-wrapper">
+  <div class="user-actions fade-in">
+    <div class="action-item"><%= link_to "新規投稿へ", new_tweet_path %></div>
+    <div class="action-item"><%= link_to "新規登録", new_user_registration_path %></div>
+    
+    <% if user_signed_in? %>
+      <div class="action-item"><%= link_to "マイページへ", user_path(current_user) %></div>
+      <div class="action-item"><%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "log-button" %></div>
+    <% else %>
+      <div class="action-item"><%= link_to "ログイン", new_user_session_path, class: "log-button" %></div>
+    <% end %>
+  </div>
+</div>
+<h3 class="fade-in-left">タグ検索</h3>
+<h5 class="fade-in-left">探したい本に合うものにチェックをつけてね</h5>
+
+<%# 検索フォームとタグ表示を統合 %>
+<%= form_tag({controller:"tweets", action:"index"}, method: :get) do %>
+  <div class='tag-list fade-in'>
+    <div class="tag-checkboxes">
+      <% tags = Tag.all %>
+      <% tags.first(10).each do |tag| %>
+        <div class="form-check">
+          <%= check_box_tag "tag_ids[]", tag.id, params[:tag_ids]&.include?(tag.id.to_s), class: "form-check-input" %>
+          <%= label_tag "tag_ids_#{tag.id}", tag.name, class: "form-check-label" %>
+        </div>
+      <% end %>
+
+      <% if tags.count > 10 %>
+        <div id="hidden-tags" style="display: none;">
+          <% tags.drop(10).each do |tag| %>
+            <div class="form-check">
+              <%= check_box_tag "tag_ids[]", tag.id, params[:tag_ids]&.include?(tag.id.to_s), class: "form-check-input" %>
+              <%= label_tag "tag_ids_#{tag.id}", tag.name, class: "form-check-label" %>
+            </div>
+          <% end %>
+        </div>
+        <button type="button" id="show-more-tags">もっと見る</button>
+      <% end %>
+    </div>
+  </div>
+  <%= submit_tag '検索' %>
+<% end %>
+
+<hr>
+
+<h3 class="fade-in-left">本の一覧</h3>
+<div class="tweets-container">
+  <% if @tweets.present? %>
+    <div class="flex-container fade-in">
+      <% @tweets.each do |tweet| %>
+        <%= link_to tweet_path(tweet), class: "tweet-link-wrapper" do %>
+          <div class="tweet">
+            <p>投稿者: <%= tweet.user.email if tweet.user %></p>
+            
+            <%# 投稿画像の表示ロジック %>
+            <% if tweet.image.present? %>
+              <%= image_tag tweet.image.url, class: "post-image" %>
+            <% else %>
+              <%= image_tag "book.png", class: "post-image" %>
+            <% end %>
+
+            <p><%= tweet.title %></p>
+            <p><%= tweet.author %></p>
+          
+            <%# いいね機能の表示ロジック %>
+            <% if user_signed_in? %>
+              <% if current_user.already_liked?(tweet) %>
+                <%= link_to tweet_like_path(tweet, current_user.likes.find_by(tweet_id: tweet.id)), method: :delete do %>
+                  <%= image_tag "Gemini_Generated_Image_ulne98ulne98ulne.png", class: "like-icon" %>
+                  いいねを取り消す（<%= tweet.likes.count %>）
+                <% end %>
+              <% else %>
+                <%= link_to tweet_likes_path(tweet), method: :post do %>
+                  <%= image_tag "Gemini_Generated_Image_nsclpznsclpznscl (1).png", class: "like-icon" %>
+                  いいね（<%= tweet.likes.count %>）
+                <% end %>
+              <% end %>
+            <% else %>
+              <p>いいねの数：<%= tweet.likes.count %></p>
+            <% end %>
+
+            <%# 編集・削除ボタンの表示 %>
+            <% if user_signed_in? && current_user == tweet.user %>
+              <%= link_to "編集する", edit_tweet_path(tweet) %>
+              <%= button_to "削除する", tweet_path(tweet), method: :delete, data: { confirm: "本当に削除しますか？" } %>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <p>投稿がありません。</p>
+  <% end %>
+</div>

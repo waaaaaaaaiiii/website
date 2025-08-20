@@ -1,0 +1,4 @@
+<div class='form-check'>
+  <%= check_box_tag "tweet[tag_ids][]", tag.id, false, class: 'form-check-input' %>
+  <%= label_tag "tweet[tag_ids][]_#{tag.id}", tag.name, class: 'form-check-label' %>
+</div>

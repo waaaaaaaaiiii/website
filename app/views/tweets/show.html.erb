@@ -1,0 +1,49 @@
+<h1>BooksInformation</h1>
+<h3>投稿の詳細</h3>
+<div class="tweet-show">
+  <div class="tweet-content">
+    <div class="tweet-image-container">
+      <% if @tweet.image.present? %>
+        <%= image_tag @tweet.image.url, class: "tweet-image" %>
+      <% else %>
+        <p>画像がありません</p>
+        <%= image_tag "book.png", class: "tweet-image"%>
+      <% end %>
+    </div>
+    
+    <div class="tweet-details">
+      <p><strong>タイトル：</strong> <%= @tweet.title %></p>
+      <p><strong>著者：</strong> <%= @tweet.author %></p>
+      <p><strong>値段：</strong> <%= @tweet.price %>円</p>
+      <p><strong>あらすじ：</strong> <%= @tweet.story %></p>
+      <p><strong>発売日：</strong> <%= @tweet.date %></p>
+      <p><%= @tweet.created_at %></p>
+    </div>
+  </div>
+
+  <% if user_signed_in? %>
+    <% if current_user.already_liked?(@tweet) %>
+      <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
+        <p>いいねを取り消す</p><%= @tweet.likes.count %>
+      <% end %>
+    <% else %>
+      <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post } do %>
+        <p>いいね</p><%= @tweet.likes.count %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p>いいねの数 = </p><%= @tweet.likes.count %>
+  <% end %>
+</div>
+
+<h2>いいねしたユーザー</h2>
+<% @tweet.liked_users.each do |user| %>
+  <li><%= user.email %></li>
+<% end %>
+
+<% @tweet.tags.each do |tag| %>
+  <span><%= tag.name %></span>
+<% end %>
+
+<%= link_to "Tweet一覧に戻る", tweets_path %>
+<%= link_to "編集する", edit_tweet_path(@tweet.id) %>

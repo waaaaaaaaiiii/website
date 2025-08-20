@@ -1,0 +1,2 @@
+class TweetsNewPath < ApplicationRecord
+end

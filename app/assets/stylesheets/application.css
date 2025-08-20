@@ -1,0 +1,303 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+
+.bookshelf-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-image: url("Gemini_Generated_Image_bp4w6kbp4w6kbp4w.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.bookshelf-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.overlay-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(44, 62, 80, 0.7);
+  color: #F5F5F0;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+h1 {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 64px;
+  color: #C16A3E;
+  font-weight: bold;
+}
+
+h3, h4, h5, h6 {
+  font-family: 'Times New Roman', Times, serif;
+  margin-left: 50px;
+}
+
+h3, h4, h6 {
+  font-size: 32px;
+  color: #2C3E50;
+}
+
+h5 {
+  color: #C16A3E;
+  font-size: 16px;
+}
+
+/* ユーザーアクション（リンクとボタン）の共通スタイル */
+.user-actions-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  margin-left: 100px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.user-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  padding-left: 15px;
+  border: none;
+  border-radius: 0;
+  margin-right: 50px;
+  box-sizing: border-box;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.action-item a,
+.action-item button,
+.action-item input[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  background-color: #F5F5F0;
+  color: #C16A3E;
+  text-align: left;
+  text-decoration: none;
+  border-radius: 5px;
+  border: none;
+  box-sizing: border-box;
+}
+
+.action-item button,
+.action-item input[type="submit"] {
+  background-color: #C16A3E;
+  color: #F5F5F0;
+}
+
+.log-button {
+  margin-top: 20px;
+  margin-left: 13px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.tag-item {
+  display: inline-block;
+  margin-right: 15px;
+  padding: 5px;
+  border-radius: 5px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* ホバー効果 */
+.action-item a:hover,
+#show-more-tags:hover,
+.field label:hover,
+.field input[type="text"]:hover,
+.field input[type="file"]:hover,
+.form-actions input[type="submit"]:hover,
+.tag-item:hover,
+input[type="submit"]:hover {
+  transform: scale(1.1);
+  background-color: #e0e0e0;
+}
+
+.action-item button:hover,
+.action-item input[type="submit"]:hover {
+  transform: scale(1.1);
+  border: 1px solid #C16A3E;
+  padding: 7px 11px;
+  color: #C16A3E;
+  background-color: #F5F5F0;
+}
+
+.field {
+  margin-left: 50px;
+}
+
+input[type="submit"] {
+  margin-left: 50px;
+  padding: 10px 20px;
+  border: 1px solid #2C3E50;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #F5F5F0;
+  color: #C16A3E;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  margin: 50px;
+  background-color: #f0f0f0;
+  border-radius: 5px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.tweets-container {
+  padding: 0 50px;
+}
+
+/* 投稿一覧を4列に並べるための修正 */
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px; /* アイテム間の隙間を均等にする */
+}
+
+.tweet {
+  /* 4列に並べるための幅を計算し、全体を0.8倍に縮小 */
+  width: calc(25% - 15px);
+  padding: 16px; /* 0.8倍に縮小 */
+  border: 2px solid #2C3E50;
+  border-radius: 5px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+  animation: fadeIn 1s ease-in-out;
+  /* 投稿の縦横を揃えるための追加スタイル */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 各投稿にホバー効果を追加 */
+.tweet:hover {
+  transform: scale(1.05);
+}
+
+.tweet-show {
+  margin: 50px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.like-icon {
+  width: 25px;
+  height: auto;
+}
+
+/* 投稿画像のスタイルを統一 */
+.post-image,
+.tweet-image {
+  max-width: 100%;
+  height: auto;
+}
+
+.tweet-content {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.tweet-image-container {
+  flex-shrink: 0;
+  max-width: 360px;
+  max-height: 360px;
+}
+
+.tweet-details {
+  flex-grow: 1;
+}
+
+.tag-checkboxes{
+    margin-left: 50px;
+}
+
+.form-group::before {
+  content: "タグ選択";
+  font-size: larger;
+  color: #2C3E50;
+}
+
+.form-group {
+    margin: 50px;
+}
+
+/* 「tweet一覧に戻る」を右から100pxの位置に配置 */
+.back {
+  position: absolute;
+  right: 100px;
+  top: 50px;
+}
+
+/* フェードインアニメーションの定義 */
+@keyframes fadeInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in-left {
+  opacity: 0;
+  animation: fadeInFromLeft 1s ease-out forwards;
+}
+
+@keyframes fadeInCenterHorizontal {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.fade-in-center-horizontal {
+  opacity: 0;
+  transform-origin: center center;
+  animation: fadeInCenterHorizontal 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease-out forwards;
+}
+
+#show-more-tags {
+    margin-bottom: 15px;
+}
