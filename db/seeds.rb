@@ -8,9 +8,18 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 Tag.create([
-  { name: 'タグ1' },
-  { name: 'タグ2' },
-  { name: 'タグ3' },
-  { name: 'タグ4' },
-  { name: 'タグ5' }
+  { name: '恋愛' },
+  { name: 'ファンタジー' },
+  { name: 'ミステリー' },
+  { name: '時代小説' },
+  { name: '児童文学' },
+  { name: 'ホラー'},
+  { name: 'ノンジャンル'},
+  { name: '映画化'},
+  { name: 'ドラマ化'},
+  { name: '漫画化'},
+  { name: '2025発売'},
+  { name: '2024発売'},
+  { name: '2023発売'}
+
 ])

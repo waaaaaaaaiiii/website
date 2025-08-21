@@ -1,6 +1,7 @@
 class TweetsController < ApplicationController
   before_action :authenticate_user!, except: [:index, :show]
   before_action :set_tweet, only: [:show, :edit, :update, :destroy]
+
   def index
     @tweets = Tweet.all
     if params[:tag_ids].present?
@@ -14,7 +15,7 @@ class TweetsController < ApplicationController
 
   def create
     @tweet = current_user.tweets.build(tweet_params)
-    handle_new_tag_logic
+    handle_new_tag_logic # @tweetが作成された後に呼び出す
 
     if @tweet.save
       redirect_to tweets_path, notice: '投稿が完了しました'
@@ -31,7 +32,7 @@ class TweetsController < ApplicationController
   end
 
   def update
-    handle_new_tag_logic
+    handle_new_tag_logic # @tweetが特定された後に呼び出す
 
     if @tweet.update(tweet_params)
       redirect_to tweet_path(@tweet), notice: '投稿が更新されました'
@@ -49,25 +50,24 @@ class TweetsController < ApplicationController
   private
 
   def set_tweet
-    @tweet = Tweet.find(params[:id])
+    @tweet = Tweet.find_by(id: params[:id])
+    redirect_to tweets_path, alert: "指定された投稿が見つかりませんでした。" unless @tweet
   end
 
   def tweet_params
-    params.require(:tweet).permit(:title, :author, :date, :price, :story, :image, tag_ids: [], new_tag_name: [])
+    params.require(:tweet).permit(:title, :author, :date, :price, :story, :image, tag_ids: [])
   end
 
   def handle_new_tag_logic
-    new_tag_names = params[:tweet][:new_tag_name]
+    new_tag_name = params[:tweet][:new_tag_name]
+    return unless new_tag_name.present?
 
-    if new_tag_names.is_a?(String)
-      new_tag_names = new_tag_names.split(',').map(&:strip).reject(&:blank?)
-    end
+    tag_names = new_tag_name.split(',').map(&:strip).reject(&:blank?)
 
-    if new_tag_names.is_a?(Array)
-      new_tag_names.each do |tag_name|
-        tag = Tag.find_or_create_by(name: tag_name)
-        @tweet.tags << tag unless @tweet.tags.include?(tag)
-      end
+    tag_names.each do |tag_name|
+      tag = Tag.find_or_create_by(name: tag_name)
+      @tweet.tags << tag unless @tweet.tags.include?(tag)
     end
+    params[:tweet].delete(:new_tag_name)
   end
 end

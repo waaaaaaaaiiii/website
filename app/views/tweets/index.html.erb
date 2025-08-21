@@ -4,7 +4,7 @@
     <h1 class="fade-in-center-horizontal">BookInformation</h1>
   </div>
 </div>
-<h3 class="fade-in-left">本の検索</h3>
+<h3 class="fade-in-left">ログイン</h3>
 <div class="user-actions-wrapper">
   <div class="user-actions fade-in">
     <div class="action-item"><%= link_to "新規投稿へ", new_tweet_path %></div>
@@ -18,8 +18,7 @@
     <% end %>
   </div>
 </div>
-<h3 class="fade-in-left">タグ検索</h3>
-<h5 class="fade-in-left">探したい本に合うものにチェックをつけてね</h5>
+<h3 class="fade-in-left">検索</h3>
 
 <%# 検索フォームとタグ表示を統合 %>
 <%= form_tag({controller:"tweets", action:"index"}, method: :get) do %>
@@ -43,6 +42,7 @@
           <% end %>
         </div>
         <button type="button" id="show-more-tags">もっと見る</button>
+        <button type="button" id="show-all-tags" style="display:none">もとに戻す</button>
       <% end %>
     </div>
   </div>
@@ -90,7 +90,6 @@
             <%# 編集・削除ボタンの表示 %>
             <% if user_signed_in? && current_user == tweet.user %>
               <%= link_to "編集する", edit_tweet_path(tweet) %>
-              <%= button_to "削除する", tweet_path(tweet), method: :delete, data: { confirm: "本当に削除しますか？" } %>
             <% end %>
           </div>
         <% end %>
